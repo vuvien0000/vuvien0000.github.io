@@ -45,6 +45,7 @@ body {
   padding: 0;
   margin: 0;
   overflow: hidden;
+  background: black;
 }
 button {
   user-select: none;
@@ -716,6 +717,42 @@ right: 0;
 left: 0;
 margin: auto;
 }
+#dialog2 {
+background: rgb(0, 0, 0);
+width: 100%;
+height: 100%;
+border: 4px solid #e8556f;
+border-top-color:  #ff93bd;
+border-left-color:  #ff93bd;
+box-shadow: 0 10px 0 0 #632739,0 0 20px 5px black;
+animation: pop-in 0.2s;
+padding: 0;
+overflow: hidden;
+position: fixed;
+top: 0;
+bottom: 0;
+right: 0;
+left: 0;
+margin: auto;
+}
+#dialog2 svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	margin: auto;
+	max-width: 100px;
+	width: 100%;
+	height: auto;
+	z-index: 0;
+}
+#dialog2 iframe {
+width: 100%;
+height: 100%;
+position: absolute;
+z-index: 1;
+}
 .dialog-wrap {
 	overflow: hidden;
 }
@@ -807,6 +844,13 @@ margin:10px;
 text-align: right;
 transition: 0.4s;
 }
+.games-info .banner {
+  width: 100%;
+  position: absolute;
+  opacity: 0.5;
+  left: 0;
+  transition: 0.3s;
+}
 .games-info button {
   position: absolute;
   bottom: 10px;
@@ -841,6 +885,10 @@ overflow: visible;
 outline: 2px solid rgba(255, 255, 255, 0.247);
 background:linear-gradient(to top,#004444,#3c0041) ;
 cursor: pointer;
+}
+.games-info:hover .banner {
+height: 100%;
+opacity: 1;
 }
 .games-info h4 {
  margin: 10px ;
