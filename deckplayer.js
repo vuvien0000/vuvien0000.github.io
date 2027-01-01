@@ -26,3 +26,28 @@ function rotate() {
 	const iframe = document.getElementById('deck-frame');
 	iframe.style.rotate = iframe.style.rotate === '-90deg' ? '0deg' : '-90deg';
 }
+
+ const workerUrl = "https://beeper.lovuquyettien.workers.dev";
+ var beepScore = 0 ;
+async function sendDiscordBeep(message) {
+  try {
+    const response = await fetch(workerUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message }) 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+beepScore += 1 ;
+document.getElementById('beeps').innerHTML = beepScore ;
+    console.log("beep message sent!");
+  } catch (error) {
+    console.error("Failed to send message oh no:", error);
+  }
+}
+
+sendDiscordMessage("beep lol");
