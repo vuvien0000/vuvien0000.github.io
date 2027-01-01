@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doodle Gimmick</title>
+<style>
+    @font-face {
+	font-family: s;
+	src: url('SpaceMono-Italic.ttf');
+}
+@font-face {
+	font-family: g;
+	src: url('Balto-Book.ttf');
+}
+@font-face {
+	font-family: m;
+	src: url('DotGothic16-Regular.ttf');
+}
+@font-face {
+	font-family: b;
+	src: url('Basteleur-Bold.otf');
+}
+
+    /* width */
+::-webkit-scrollbar {
+  width: 10px;
+  display: none;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #ffffff00; 
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #3030302d; 
+}
+#start .tc-padding::-webkit-scrollbar-thumb {
+  background: #30303000; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff; 
+}
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: g;
+    background-image: url('https://img.magnific.com/free-photo/white-crumpled-paper-texture-background_1373-162.jpg?semt=ais_hybrid&w=740&q=80');
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top,#ffffff,#b8b8b8) !important;
+    border: none;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.418));
+  }
+  button, input[type="text"] {
+    font-family: inherit;
+    border: none;
+    background: #fff;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button, input[type="text"]:focus {
+    outline: 2px solid #0000003f;
+    border-block: 2px solid white;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  button.active-tool {
+    filter: invert(100%);
+  }
+  canvas {
+    border: 2px solid #000000;
+    background: #ffffff;
+    cursor: crosshair;
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 512px;
+    height: auto;
+    touch-action: none;
+  }
+  .gimmick-box {
+    background: linear-gradient(to bottom,white,white,transparent);
+    padding: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .gimmick-box .wrap {
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+  .palette-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #000000;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50%;
+  }
+  .swatch:hover {
+    transform: scale(1.12);
+  }
+  .swatch.active {
+    transform: scale(1.2);
+  }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn-group {
+    display: flex;
+    gap: 4px;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    font-size: 1rem;
+  }
+  .submit-btn:hover:not(:disabled) {
+    background: #444;
+    color: #fff;
+  }
+  #status {
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    min-height: 1.2em;
+  }
+
+
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-slider:focus {
+  outline: none;
+}
+
+.custom-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #3f3f3f;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #000000;
+  outline: 4px solid #ffffff;
+  margin-top: -5px; 
+  transition: transform 0.15s ease;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  filter: invert(100%);
+}
+
+.custom-slider::-moz-range-track {
+  height: 6px;
+  background: #3f3f3f;
+}
+
+.custom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+ background: #000000;
+  outline: 4px solid #ffffff;
+  transition: transform 0.15s ease;
+}
+
+.custom-slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+
+.custom-color {
+    background: none;
+    outline: 2px solid rgba(0, 0, 0, 0.301);
+     background: linear-gradient(to top,#ffffff,#b8b8b8) !important;
+      filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.418));
+      border: none;
+      border-block: 2px solid white;
+    padding: none;
+}
+</style>
+</head>
+<body>
+
+<div class="gimmick-box">
+  <div class="wrap">
+  <canvas id="canvas" width="512" height="512"></canvas>
+
+  <div class="palette-row">
+    <div class="palette" id="palette"></div>
+    <label style="font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 4px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M12,22q-2.05,0-3.88-0.79Q6.3,20.43 4.94,19.06Q3.58,17.7 2.79,15.88T2,12Q2,9.92 2.81,8.1q0.81-1.83 2.2-3.17Q6.4,3.57 8.25,2.79T12.2,2q2,0 3.78,0.69t3.11,1.9t2.13,2.88Q22,9.13 22,11.05q0,2.88-1.75,4.41T16,17H14.15q-0.22,0-0.31,0.13T13.75,17.4q0,0.3 0.38,0.86t0.38,1.29q0,1.25-0.69,1.85T12,22Zm0-10ZM7.58,12.58Q8,12.15 8,11.5T7.58,10.43T6.5,10T5.43,10.43T5,11.5t0.43,1.07T6.5,13t1.08-0.43Zm3-4Q11,8.15 11,7.5T10.58,6.43T9.5,6T8.43,6.43T8,7.5T8.43,8.57T9.5,9t1.08-0.43Zm5,0Q16,8.15 16,7.5T15.58,6.43T14.5,6T13.43,6.43T13,7.5t0.43,1.07T14.5,9t1.08-0.43Zm3,4Q19,12.15 19,11.5t-0.43-1.08T17.5,10t-1.07,0.42T16,11.5t0.43,1.07T17.5,13t1.07-0.43ZM12,20q0.23,0 0.36-0.13t0.14-0.32q0-0.35-0.38-0.82T11.75,17.3q0-1.05 0.73-1.68T14.25,15H16q1.65,0 2.82-0.96T20,11.05q0-3.03-2.31-5.04T12.2,4Q8.8,4 6.4,6.32T4,12q0,3.32 2.34,5.66T12,20Z"/></svg> <input class="custom-color" type="color" id="colorPicker" value="#000000" title="Custom Color" style="cursor: pointer;">
+    </label>
+  </div>
+
+  <div class="controls">
+    <label style="font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 6px; flex: 1;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M6,21q-1.13,0-2.22-0.55T2,19q0.65,0 1.33-0.51T4,17q0-1.25 0.88-2.13T7,14t2.13,0.88T10,17q0,1.65-1.17,2.82T6,21Zm0-2q0.83,0 1.41-0.59T8,17q0-0.43-0.29-0.71T7,16q-0.42,0-0.71,0.29T6,17q0,0.57-0.14,1.05q-0.14,0.47-0.36,0.9Q5.63,19 5.75,19T6,19Zm5.75-4L9,12.25L17.95,3.3q0.28-0.27 0.69-0.29T19.35,3.3L20.7,4.65Q21,4.95 21,5.35t-0.3,0.7L11.75,15ZM7,17Z"/></svg> <input class="custom-slider" type="range" id="brushSize" min="2" max="30" value="5" style="flex: 1; max-width: 140px;" title="Brush Size">
+    </label>
+    <div class="btn-group">
+      <button type="button" id="undoBtn" title="Undo (Ctrl+Z)" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M7,19V17h7.1q1.57,0 2.74-1T18,13.5T16.84,11T14.1,10H7.8l2.6,2.6L9,14L4,9L9,4l1.4,1.4L7.8,8h6.3q2.43,0 4.16,1.57T20,13.5t-1.74,3.93Q16.53,19 14.1,19H7Z"/></svg></button>
+      <button type="button" id="redoBtn" title="Redo (Ctrl+Y)" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M9.9,19q-2.42,0-4.16-1.57T4,13.5T5.74,9.57T9.9,8h6.3L13.6,5.4L15,4l5,5l-5,5l-1.4-1.4L16.2,10H9.9q-1.57,0-2.74,1T6,13.5T7.16,16T9.9,17H17v2H9.9Z"/></svg></button>
+      <button type="button" id="eraserBtn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M17.25,18H22v2H15.25l2-2ZM4.75,20L2.63,17.88Q2.05,17.3 2.04,16.45T2.6,15l11-11.4Q14.18,3 15.01,3t1.41,0.57L21.4,8.55q0.57,0.58 0.57,1.43T21.4,11.4L13,20H4.75Zm7.4-2L20,9.95L15.05,5L4,16.4L5.6,18h6.55ZM12,12Z"/></svg></button>
+      <button type="button" id="clearBtn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M9.4,16.5L12,13.9l2.6,2.6L16,15.1l-2.6-2.6L16,9.9L14.6,8.5L12,11.1L9.4,8.5L8,9.9l2.6,2.6L8,15.1l1.4,1.4ZM7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM7,6V19V6Z"/></svg></button>
+    </div>
+  </div>
+
+  <input type="text" id="senderNote" placeholder="leave a note/your name here" style="width: 100%; margin-top: 10px;">
+  <button type="button" class="submit-btn" id="sendBtn"><svg style="margin-inline-end: 10px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M3,20V4l19,8L3,20Zm2-3l11.85-5L5,7v3.5L11,12L5,13.5V17Zm0,0V12V7v3.5v3V17Z"/></svg><span style="color: #000000;">Send drawing</span></button>
+  <div style="color: #000000;" id="status"></div>
+</div></div>
+
+<script src="draw.js" ></script>
+</body>
+</html>
