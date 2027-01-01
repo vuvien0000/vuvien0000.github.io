@@ -105,6 +105,32 @@
  <div class="perspective"><div onclick="sendDiscordBeep()" class="app small">
   <h2 id="beeps" class="beep-score">0</h2>
   <div class="label">Send beep</div>
+  <script>
+  const workerUrl = "https://beeper.lovuquyettien.workers.dev";
+ var beepScore = 0 ;
+async function sendDiscordBeep(message) {
+  try {
+    const response = await fetch(workerUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message }) 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+beepScore += 1 ;
+document.getElementById('beeps').innerHTML = beepScore ;
+    console.log("beep message sent!");
+  } catch (error) {
+    console.error("Failed to send message oh no:", error);
+  }
+}
+
+sendDiscordMessage("beep lol");
+</script>
  </div></div>
    <div class="perspective"><div class="app small apple">
     <img src="apple.gif">
@@ -530,30 +556,6 @@ function tab(evt, page) {
 }
 document.getElementById("defaultOpen").click();
 
-const workerUrl = "https://beeper.lovuquyettien.workers.dev";
- var beepScore = 0 ;
-async function sendDiscordBeep(message) {
-  try {
-    const response = await fetch(workerUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message: message }) 
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-beepScore += 1 ;
-document.getElementById('beeps').innerHTML = beepScore ;
-    console.log("beep message sent!");
-  } catch (error) {
-    console.error("Failed to send message oh no:", error);
-  }
-}
-
-sendDiscordMessage("beep lol");
 
 </script>
 </div>
